@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Thief</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="stage" aria-label="Vowel Thief word game">
+  <header id="hud" hidden>
+    <div class="hud-block"><span class="hud-label">Score</span><strong id="score">0</strong></div>
+    <div class="hud-block"><span class="hud-label">Streak</span><strong id="streak">0</strong></div>
+    <div class="hud-block"><span class="hud-label">Word</span><strong id="word-count">1 of 10</strong></div>
+    <div class="hud-block"><span class="hud-label">Lives</span><span id="lives" aria-label="3 lives"></span></div>
+    <div class="hud-block timer-block"><span class="hud-label">Time</span>
+      <div id="timer-bar" role="progressbar" aria-label="Time left for this word"><div id="timer-fill"></div></div>
+      <strong id="timer-text">20</strong>
+    </div>
+  </header>
+
+  <section id="menu" class="screen">
+    <p class="kicker">A night at the old library</p>
+    <h1>Vowel Thief</h1>
+    <p class="tagline">A thief stole every vowel from the words. Put them back.</p>
+    <div class="howto">
+      <p><strong>How to play</strong></p>
+      <ol>
+        <li>A word appears with its vowels stolen, shown as empty red slots.</li>
+        <li>Type the missing vowels with your keyboard, in order from left to right, or click the vowel buttons.</li>
+        <li>Finish the word before the candle burns down. Ten words, three lives.</li>
+      </ol>
+      <p class="hint-line">Press H for a hint. A hint fills one vowel and costs 15 points.</p>
+    </div>
+    <button id="start-btn" class="big-btn" type="button">Start the chase</button>
+    <p class="controls-note">Keyboard: A E I O U to fill vowels, H for hint, Enter to start again.</p>
+  </section>
+
+  <section id="play" class="screen" hidden>
+    <p id="round-note" class="round-note">The thief struck again. Restore the word.</p>
+    <div id="word-row" aria-live="polite"></div>
+    <p id="feedback" class="feedback" aria-live="polite"></p>
+    <p id="howto-strip">Type the missing vowels in order. A E I O U on your keyboard, or click below.</p>
+    <div id="vowel-row" role="group" aria-label="Vowel buttons">
+      <button type="button" class="vowel-btn" data-vowel="A">A</button>
+      <button type="button" class="vowel-btn" data-vowel="E">E</button>
+      <button type="button" class="vowel-btn" data-vowel="I">I</button>
+      <button type="button" class="vowel-btn" data-vowel="O">O</button>
+      <button type="button" class="vowel-btn" data-vowel="U">U</button>
+    </div>
+    <div class="play-actions">
+      <button id="hint-btn" type="button">Hint (15 points)</button>
+      <button id="sound-btn" type="button" aria-pressed="true">Sound: on</button>
+      <button id="quit-btn" type="button">Quit to menu</button>
+    </div>
+  </section>
+
+  <section id="end" class="screen" hidden>
+    <p class="kicker">The round is over</p>
+    <h1 id="end-title">Case closed</h1>
+    <p id="end-summary" class="tagline"></p>
+    <dl id="end-stats">
+      <div><dt>Words saved</dt><dd id="end-words">0</dd></div>
+      <div><dt>Score</dt><dd id="end-score">0</dd></div>
+      <div><dt>Best streak</dt><dd id="end-streak">0</dd></div>
+    </dl>
+    <button id="again-btn" class="big-btn" type="button">Play again</button>
+    <p class="controls-note">Press Enter to play again.</p>
+  </section>
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
